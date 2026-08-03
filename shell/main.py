@@ -1,6 +1,7 @@
 import sys
 import os
 import subprocess
+from shell.lexer import tokenize
 
 BUILTINS = {"echo", "exit", "type", "pwd", "cd"}
 
@@ -23,7 +24,7 @@ def main():
             if not command.strip():
                 continue
 
-            parts = command.split()
+            parts = tokenize(command)
             cmd = parts[0]
             args = parts[1:] 
 
