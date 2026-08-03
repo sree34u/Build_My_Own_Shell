@@ -78,3 +78,30 @@ def test_cat_double_quotes():
         "/tmp/file name",
         "/tmp/'file name' with spaces",
     ]
+
+def test_escape_space():
+    assert tokenize(r"echo three\ \ \ spaces") == [
+        "echo",
+        "three   spaces",
+    ]
+
+
+def test_escape_quotes():
+    assert tokenize(r"echo \'hello\'") == [
+        "echo",
+        "'hello'",
+    ]
+
+
+def test_escape_backslash():
+    assert tokenize(r"echo hello\\world") == [
+        "echo",
+        r"hello\world",
+    ]
+
+
+def test_escape_letter():
+    assert tokenize(r"echo test\nexample") == [
+        "echo",
+        "testnexample",
+    ]

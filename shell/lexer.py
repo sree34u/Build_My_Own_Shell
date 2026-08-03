@@ -4,10 +4,18 @@ def tokenize(command: str) -> list[str]:
 
     in_single_quote = False
     in_double_quote = False
+    escape_next = False
     
 
     for char in command:
-        if char == "'" and not in_double_quote:
+        if escape_next:
+            current.append(char)
+            escape_next = False
+
+        elif char == "\\" and not in_single_quote and not in_double_quote:
+            escape_next = True
+
+        elif char == "'" and not in_double_quote:
             in_single_quote = not in_single_quote
 
         elif char == '"' and not in_single_quote:
