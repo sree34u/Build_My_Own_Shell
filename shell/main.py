@@ -74,7 +74,7 @@ def main():
                 location = find_executable(cmd)
 
                 if location:
-                    subprocess.run([cmd, *args])
+                    subprocess.run([location, *args])
                 else:
                     print(f"{cmd}: command not found")
 
